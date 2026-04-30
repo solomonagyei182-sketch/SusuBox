@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SusuBox</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- font awesom -->
+    <script src="https://kit.fontawesome.com/230bfa3b61.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <!-- background -->
+
+    <!-- nav bar -->
+    <div class="bg-[url('/F-2.PNG')] bg-cover bg-center min-h-screen">
+        <nav class="bg-black">
+            <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+                <!-- Logo -->
+                <div class="text-3xl font-bold text-green-600">
+                    SusuBox
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8 text-white font-medium">
+                    <a href="#" class="hover:text-green-700">Home</a>
+                    <a href="/dashboard.html" class="hover:text-green-700">Dashboard</a>
+                    <a href="/Security.html" class="hover:text-green-700">Security</a>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="/login.html" class="text-green-700 font-medium hover:underline">
+                        Login
+                    </a>
+                    <a href="#" class="bg-green-600 text-white px-5 py-2 rounded-lg hover:bg-green-700 transition">
+                        Get Started
+                    </a>
+                </div>
+            </div>
+
+        </nav>
+
+        <div class="text-white text-center  mt-10">
+            <h1 class="font-base tracking-tight text-8xl text-green-500">Save money. <br>Withdraw anytime.</h1>
+
+            <p class="mt-8 text-2xl ">Automate your savings, track your growth, and <br> withdraw whenever you need no
+                stress.</p>
+            <button
+                class="mt-8 bg-white text-black px-8 py-3 rounded-full shadow-lg  hover:shadow-2xl hover:scale-105 transition-all duration-300 mr-5">
+                Get Started</button>
+
+            <button
+                class="mt-8 border-2 border- text-white px-8 py-3 rounded-full shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300">See
+                How It Works</button>
+        </div>
+
+
+    </div>
+
+    <!-- <section class="bg-black/95 py-30">
+        <div class="flex gap-80 w-[1000px] mx-auto">
+            <div>
+                <h1 class="text-6xl text-white tracking-tight mb-4">680+</h1>
+                <p class="text-green-600 text-lg text-center">Total Projects</p>
+            </div>
+
+            <div>
+                <h1 class="text-6xl text-white tracking-tight mb-4 text-center">620</h1>
+                <p class="text-green-600 text-lg text-center ">People Saving</p>
+            </div>
+
+            <div>
+                <h1 class="text-6xl text-white tracking-tight mb-4">95%</h1>
+                <p class="text-green-600 text-lg text-right">Security</p>
+            </div>
+
+        </div>
+    </section> -->
+
+
+    <!-- Counting Numbers -->
+
+    <section>
+        <section id="stats-section" class="bg-black/95 py-30">
+            <div class="flex gap-80 w-[1000px] mx-auto">
+                <div>
+                    <h1 class="counter text-6xl text-white tracking-tight mb-4" data-target="680" data-suffix="+">
+                        0+
+                    </h1>
+                    <p class="text-green-600 text-lg text-center">Total Projects</p>
+                </div>
+
+                <div>
+                    <h1 class="counter text-6xl text-white tracking-tight mb-4 text-center" data-target="620">
+                        0
+                    </h1>
+                    <p class="text-green-600 text-lg text-center">People Saving</p>
+                </div>
+
+                <div>
+                    <h1 class="counter text-6xl text-white tracking-tight mb-4" data-target="95" data-suffix="%">
+                        0%
+                    </h1>
+                    <p class="text-green-600 text-lg text-right">Security</p>
+                </div>
+            </div>
+        </section>
+
+        <script>
+            const counters = document.querySelectorAll(".counter");
+            const statsSection = document.querySelector("#stats-section");
+
+            let hasCounted = false;
+
+            function startCounting() {
+                counters.forEach((counter) => {
+                    const target = Number(counter.dataset.target);
+                    const suffix = counter.dataset.suffix || "";
+                    const duration = 5000;
+                    const startTime = performance.now();
+
+                    function updateCounter(currentTime) {
+                        const elapsedTime = currentTime - startTime;
+                        const progress = Math.min(elapsedTime / duration, 1);
+                        const currentValue = Math.floor(progress * target);
+
+                        counter.textContent = currentValue + suffix;
+
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.textContent = target + suffix;
+                        }
+                    }
+
+                    requestAnimationFrame(updateCounter);
+                });
+            }
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    if (entries[0].isIntersecting && !hasCounted) {
+                        hasCounted = true;
+                        startCounting();
+                    }
+                },
+                {
+                    threshold: 0.4,
+                }
+            );
+
+            observer.observe(statsSection);
+        </script>
+
+
+    </section>
+
+
+
+    <!-- new section -->
+    <!-- <section class="py-20 bg-black">
+        <div class="w-[1000px] mx-auto px-4">
+            <div>
+                <h2 class="text-5xl font-base text-center text-green-600 mb-5 tracking-tight">Why Choose Us</h2>
+                <p class="text-white text-center mb-17 font-base text-xl">We are committed to providing the best service
+                    <br> and support to our customers.
+                </p>
+            </div>
+
+            <div class="w-[1000px] mx-auto text-white flex gap-6 mt-15">
+
+                <div
+                    class="bg-transparent border border-green-600 w-[333px] p-8 text-center rounded-xl hover:bg-green-600 transition transform duration-300 hover:border-transparent">
+                    <i class="fa-solid fa-bars-staggered mb-6 text-4xl"></i>
+                    <h3 class="text-2xl mb-6 font-bold">Smart Saving</h3>
+                    <p class="">Automate your savings</p>
+                </div>
+
+                <div
+                    class="bg-transparent border border-green-600 w-[333px] p-8 text-center rounded-xl hover:bg-green-600  transition transform duration-300 hover:border-transparent">
+                    <i class="fa-solid fa-arrow-trend-up mb-6 text-4xl"></i>
+                    <h3 class="text-2xl mb-6 font-bold">Track Your Growth</h3>
+                    <p class="">Visual insights</p>
+                </div>
+
+                <div
+                    class="bg-transparent border border-green-600 w-[333px] p-8 text-center hover:bg-green-600 rounded-xl transition transform duration-300 hover:border-transparent">
+                    <i class="fa-solid fa-puzzle-piece mb-6 text-4xl"></i>
+                    <h3 class="text-2xl mb-6 font-bold">Secure & Trusted</h3>
+                    <p class="">Bank-level security</p>
+                </div>
+
+
+            </div>
+        </div>
+
+    </section> -->
+
+    <section id="choose-section" class="py-20 bg-black">
+        <div class="w-[1000px] mx-auto px-4">
+            <div>
+                <h2 class="text-5xl font-base text-center text-green-600 mb-5 tracking-tight">
+                    Why Choose Us
+                </h2>
+                <p class="text-white text-center mb-17 font-base text-xl">
+                    We are committed to providing the best service
+                    <br />
+                    and support to our customers.
+                </p>
+            </div>
+
+            <div class="w-[1000px] mx-auto text-white flex gap-6 mt-15">
+                <div
+                    class="choose-card opacity-0 translate-y-16 bg-transparent border border-green-600 w-[333px] p-8 text-center rounded-xl hover:bg-green-600 transition-all duration-700 hover:border-transparent">
+                    <i class="fa-solid fa-bars-staggered mb-6 text-4xl"></i>
+                    <h3 class="text-2xl mb-6 font-bold">Smart Saving</h3>
+                    <p>Automate your savings</p>
+                </div>
+
+                <div
+                    class="choose-card opacity-0 translate-y-16 bg-transparent border border-green-600 w-[333px] p-8 text-center rounded-xl hover:bg-green-600 transition-all duration-700 hover:border-transparent">
+                    <i class="fa-solid fa-arrow-trend-up mb-6 text-4xl"></i>
+                    <h3 class="text-2xl mb-6 font-bold">Track Your Growth</h3>
+                    <p>Visual insights</p>
+                </div>
+
+                <div
+                    class="choose-card opacity-0 translate-y-16 bg-transparent border border-green-600 w-[333px] p-8 text-center hover:bg-green-600 rounded-xl transition-all duration-700 hover:border-transparent">
+                    <i class="fa-solid fa-puzzle-piece mb-6 text-4xl"></i>
+                    <h3 class="text-2xl mb-6 font-bold">Secure & Trusted</h3>
+                    <p>Bank-level security</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const chooseSection = document.querySelector("#choose-section");
+        const chooseCards = document.querySelectorAll(".choose-card");
+
+        const chooseObserver = new IntersectionObserver(
+            (entries) => {
+                if (entries[0].isIntersecting) {
+                    chooseCards.forEach((card, index) => {
+                        setTimeout(() => {
+                            card.classList.remove("opacity-0", "translate-y-16");
+                            card.classList.add("opacity-100", "translate-y-0");
+                        }, index * 500);
+                    });
+                }
+            },
+            {
+                threshold: 0.3,
+            }
+        );
+
+        chooseObserver.observe(chooseSection);
+    </script>
+
+    <!-- section -->
+    <section class="bg-black/95">
+
+    </section>
+
+
+    <!-- footer -->
+    <div class="bg-black">
+        <!-- Wave -->
+        <div class="overflow-hidden leading-none shadow-xl">
+            <svg class="relative block w-full h-70" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path
+                    d="M0,160L80,176C160,192,320,224,480,213.3C640,203,800,149,960,133.3C1120,117,1280,139,1360,149.3L1440,160V320H0Z"
+                    class="fill-green-600"></path>
+            </svg>
+        </div>
+
+        <!-- Footer Content -->
+        <footer class="bg-green-600 py-10 text-center">
+            <div class="w-[1000px] mx-auto px-6 py-12">
+                <div class="flex gap-6">
+                    <div class="w-[250px]">
+                        <h3 class="text-lg font-extrabold mb-4 text-left text-black">SusuBox</h3>
+                        <P class="text-left text-white">Save Money. Withdraw Anytime.
+                        </P>
+                    </div>
+
+                    <div class="w-[250px]">
+                        <h3 class="text-lg font-semibold mb-4 text-left text-black">Quick Links</h3>
+                        <ul class="space-y-2 text-left text-small">
+                            <li><a href="$" class="text-white hover:text-black hover:scale-105">Home</a></li>
+                            <li><a href="$" class="text-white hover:text-black hover:scale-105">Feature</a></li>
+                            <li><a href="$" class="text-white hover:text-black hover:scale-105">Dashboard</a></li>
+                            <li><a href="$" class="text-white hover:text-black hover:scale-105">Security</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="w-[240px]">
+                        <h3 class="text-lg font-semibold mb-4 text-left text-black">Security</h3>
+                        <ul class="space-y-2 text-left text-small">
+                            <li><a href="$" class="text-white hover:text-black hover:scale-105">2Factor
+                                    Authentication</a>
+                            </li>
+                            <li><a href="$" class="text-white hover:text-black hover:scale-105">Face Recognition</a>
+                            </li>
+                            <li><a href="$" class="text-white hover:text-black hover:scale-105">Password</a>
+                            </li>
+                            <li><a href="$" class="text-white hover:text-black hover:scale-105">ID Verification</a>
+                            </li>
+
+                        </ul>
+                    </div>
+
+                    <div class="w-[240px]">
+                        <h3 class="text-lg font-semibold mb-4 text-left">For More Info</h3>
+                        <p class="flex items-center text-white">
+                            <i class="fa-solid fa-location-crosshairs mr-2 text-white"></i>Borteyman Estate SSNIT
+                            Flat
+                        </p>
+
+                        <p class="flex items-center">
+                            <i class="fa-solid fa-phone mr-2 text-white"></i>
+                            <a href="tel:+233245886718"
+                                class="text-white hover:text-indigo-300 transition-all duration-300">+233
+                                245 88 6718</a>
+                        </p>
+
+                        <p class="mb-6 flex items-center">
+                            <i class="fa-solid fa-envelope mr-2 text-white"></i>
+                            <a href="mailto:solomonagyei182@gmail.com"
+                                class="text-white hover:text-indigo-300 transition-all duration-300">solomonagyei182@gmail.com</a>
+                        </p>
+
+
+                        <ul class=" flex space-y-2 text-left text-small">
+                            <li class="mr-2"><a href="$" class="text-white hover:text-blue-200 hover:scale-105"><i
+                                        class="fa-brands fa-facebook"></i></a></li>
+                            <li class="mr-2"><a href="$" class="text-white hover:text-blue-200 hover:scale-105"><i
+                                        class="fa-brands fa-twitter"></i></a></li>
+                            <li class="mr-2"><a href="$" class="text-white hover:text-blue-200 hover:scale-105"><i
+                                        class="fa-brands fa-instagram"></i></a></li>
+
+                        </ul>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="text-center mt-8 md-8 text-grey-300">© 2026 SusuBox. All rights reserved.</p>
+        </footer>
+
+
+        </footer>
+
+
+
+
+
+
+</body>
+
+</html>
